@@ -4,14 +4,13 @@ class Solution {
         for(int i=0;i<t.length();i++){
             char ch=t.charAt(i);
             hm.put(ch,hm.getOrDefault(ch,0)+1);
-
         }
-        int cnt=0;
         int min=Integer.MAX_VALUE;
         int sindex=-1;
         int l=0;
-        for(int r=0;r<s.length();r++){
-            char ch=s.charAt(r);
+        int cnt=0;
+        for(int i=0;i<s.length();i++){
+            char  ch=s.charAt(i);
             if(hm.containsKey(ch)){
                 if(hm.get(ch)>0){
                     cnt++;
@@ -19,8 +18,8 @@ class Solution {
                 hm.put(ch,hm.get(ch)-1);
             }
             while(cnt==t.length()){
-                if(r-l+1<min){
-                    min=r-l+1;
+                if(i-l+1<=min){
+                    min=i-l+1;
                     sindex=l;
                 }
                 char left=s.charAt(l);
