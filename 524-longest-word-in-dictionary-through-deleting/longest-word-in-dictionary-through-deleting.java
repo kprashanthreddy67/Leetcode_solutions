@@ -1,27 +1,25 @@
 class Solution {
     public String findLongestWord(String s, List<String> dictionary) {
-         String curr="";
-         for(String word:dictionary){
-            int i=0;
-            int j=0;
-            while(i<s.length() && j<word.length()){
-                if(s.charAt(i)==word.charAt(j)){
-                    i++;
-                    j++;
-
+        String temp="";
+        for(String word:dictionary){
+            int l=0;
+            int r=0;
+            while(l<s.length() && r<word.length()){
+                if(s.charAt(l)==word.charAt(r)){
+                    l++;
+                    r++;
                 }else{
-                    i++;
-                }
-                if(j==word.length()){
-                    if(word.length()>curr.length()){
-                        curr=word;
-                    }
-                    if(word.length()==curr.length() && word.compareTo(curr)<0){
-                        curr=word;
-                    }
+                    l++;
                 }
             }
-         }
-         return curr;
+            if(r==word.length()){
+                if(word.length()>temp.length()){
+                    temp=word;
+                }else if(word.length()==temp.length() && word.compareTo(temp)<0){
+                    temp=word;
+                }
+            }
+        }
+        return temp;
     }
 }
