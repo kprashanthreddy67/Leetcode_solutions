@@ -15,14 +15,14 @@
  */
 class Solution {
     int max=0;
-    public void depth(TreeNode root,HashMap<Integer,Integer> hm,int depth){
+    public void depth(TreeNode root,int depth,HashMap<Integer,Integer> hm){
         if(root==null){
             return;
         }
         max=Math.max(max,depth);
         hm.put(root.val,depth);
-        depth(root.left,hm,depth+1);
-        depth(root.right,hm,depth+1);
+        depth(root.left,depth+1,hm);
+        depth(root.right,depth+1,hm);
     }
     public TreeNode check(TreeNode root,HashMap<Integer,Integer> hm){
         if(root==null){
@@ -35,16 +35,15 @@ class Solution {
         TreeNode right=check(root.right,hm);
         if(left==null){
             return right;
-        }else  if(right==null){
+        }else if(right==null){
             return left;
         }else{
             return root;
         }
     }
-    
     public TreeNode subtreeWithAllDeepest(TreeNode root) {
         HashMap<Integer,Integer> hm=new HashMap<>();
-        depth(root,hm,0);
+        depth(root,0,hm);
         return check(root,hm);
     }
 }
