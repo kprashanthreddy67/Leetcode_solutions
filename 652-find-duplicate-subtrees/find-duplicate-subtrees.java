@@ -15,13 +15,12 @@
  */
 class Solution {
     HashMap<String,Integer> hm;
-        List<TreeNode> ans;
+    List<TreeNode> ans;
     public String check(TreeNode root){
-        
         if(root==null){
             return "#";
         }
-        String s=String.valueOf(root.val)+","+check(root.left)+","+check(root.right);
+        String s=root.val+","+check(root.left)+","+check(root.right);
         hm.put(s,hm.getOrDefault(s,0)+1);
         if(hm.get(s)==2){
             ans.add(root);
@@ -30,7 +29,7 @@ class Solution {
     }
     public List<TreeNode> findDuplicateSubtrees(TreeNode root) {
         hm=new HashMap<>();
-        ans=new ArrayList<>();
+        ans=new ArrayList();
         check(root);
         return ans;
     }
