@@ -14,8 +14,8 @@ public class Codec {
         if(root==null){
             return " ";
         }
-        Queue<TreeNode> q=new LinkedList<>();
         StringBuilder sb=new StringBuilder();
+        Queue<TreeNode> q=new LinkedList();
         q.add(root);
         while(!q.isEmpty()){
             TreeNode node=q.poll();
@@ -26,9 +26,10 @@ public class Codec {
             sb.append(node.val+" ");
             q.add(node.left);
             q.add(node.right);
-            
+
         }
         return sb.toString();
+
     }
 
     // Decodes your encoded data to tree.
@@ -36,12 +37,9 @@ public class Codec {
         if(data.equals(" ")){
             return null;
         }
-        Queue<TreeNode> q=new LinkedList<>();
         String arr[]=data.split(" ");
-        // String arr[]=new String[data.length()];
-        // for(int i=0;i<data.length();i++){
-        //     arr[i]=data.charAt(i)+"";
-        // }
+        
+        Queue<TreeNode> q=new LinkedList();
         TreeNode root=new TreeNode(Integer.parseInt(arr[0]));
         q.add(root);
         for(int i=1;i<arr.length;i++){
@@ -56,6 +54,8 @@ public class Codec {
                 parent.right=right;
                 q.add(right);
             }
+            
+
         }
         return root;
     }
