@@ -12,33 +12,37 @@ public class Codec {
     // Encodes a tree to a single string.
     public String serialize(TreeNode root) {
         if(root==null){
-            return "";
+            return " ";
         }
-        StringBuilder sb=new StringBuilder();
         Queue<TreeNode> q=new LinkedList<>();
+        StringBuilder sb=new StringBuilder();
         q.add(root);
         while(!q.isEmpty()){
-            TreeNode curr=q.poll();
-            if(curr==null){
+            TreeNode node=q.poll();
+            if(node==null){
                 sb.append("n"+" ");
                 continue;
-
             }
-            sb.append(curr.val+" ");
-            q.add(curr.left);
-            q.add(curr.right);
+            sb.append(node.val+" ");
+            q.add(node.left);
+            q.add(node.right);
+            
         }
         return sb.toString();
     }
 
     // Decodes your encoded data to tree.
     public TreeNode deserialize(String data) {
-        if(data==""){
+        if(data.equals(" ")){
             return null;
         }
         Queue<TreeNode> q=new LinkedList<>();
         String arr[]=data.split(" ");
-        TreeNode  root=new TreeNode(Integer.parseInt(arr[0]));
+        // String arr[]=new String[data.length()];
+        // for(int i=0;i<data.length();i++){
+        //     arr[i]=data.charAt(i)+"";
+        // }
+        TreeNode root=new TreeNode(Integer.parseInt(arr[0]));
         q.add(root);
         for(int i=1;i<arr.length;i++){
             TreeNode parent=q.poll();
