@@ -15,25 +15,25 @@
  */
 class Solution {
     public String check(TreeNode root){
-        if(root==null){
+         if(root==null){
             return "";
+
         }
-        String s=String.valueOf(root.val);
+        String str=String.valueOf(root.val);
         String left=check(root.left);
         String right=check(root.right);
         if(root.left==null && root.right==null){
-            return s;
+            return str;
         }
         if(root.left==null){
-            return s + "()" + "(" + right + ")";
+            return str+ "()" + "(" +right + ")"; 
         }
         if(root.right==null){
-            return s + "("+ left +")";
+            return str + "(" + left + ")";
         }
-        
-        return s+"(" + left + ")"+"("+right+")";
+        return str + "(" +left +")" + "(" + right + ")";
     }
     public String tree2str(TreeNode root) {
-        return check(root);
+       return check(root);
     }
 }
