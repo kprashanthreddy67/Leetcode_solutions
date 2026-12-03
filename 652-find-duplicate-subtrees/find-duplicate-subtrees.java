@@ -24,11 +24,13 @@ class Solution {
             ans.add(root);
         }
         return s;
+
     }
     public List<TreeNode> findDuplicateSubtrees(TreeNode root) {
+
         HashMap<String,Integer> hm=new HashMap<>();
         List<TreeNode> ans=new ArrayList<>();
-        check(root,hm,ans);
-        return ans;
+         check(root,hm,ans);
+         return ans;
     }
 }
