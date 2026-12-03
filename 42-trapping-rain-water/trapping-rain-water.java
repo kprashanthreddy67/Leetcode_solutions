@@ -2,27 +2,27 @@ class Solution {
     public int trap(int[] height) {
         int l=0;
         int r=height.length-1;
-        int leftsum=0;
-        int rightsum=0;
-        int cnt=0;
-        while(l<=r){
-            if(height[l]<height[r]){
-                if(height[l]>leftsum){
-                    leftsum=height[l];
+        int left=0;
+        int right=0;
+        int max=0;
+        while(l<r){
+            if(height[l]<=height[r]){
+                if(height[l]>left){
+                    left=height[l];
                 }else{
-                    cnt+=(leftsum-height[l]);
+                    max+=(left-height[l]);
                 }
                 l++;
             }else{
-                if(height[r]>rightsum){
-                    rightsum=height[r];
+                if(height[r]>right){
+                    right=height[r];
                 }else{
-                    cnt+=(rightsum-height[r]);
+                    max+=(right-height[r]);
                 }
                 r--;
             }
-
+            
         }
-        return cnt;
+        return max;
     }
 }
