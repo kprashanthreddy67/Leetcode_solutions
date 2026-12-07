@@ -15,7 +15,7 @@ class Solution {
         if(amount>=coins[i]){
             take=check(i,amount-coins[i],coins,dp);
         }
-        return  dp[i][amount]=not+take;
+        return dp[i][amount] = not+take;
     }
     public int change(int amount, int[] coins) {
         int dp[][]=new int[coins.length][amount+1];
