@@ -1,10 +1,11 @@
 class Solution {
-    public int check(int i,int [] coins,int amount,int dp[][]){
+    public int check(int i,int[] coins,int amount,int dp[][]){
         if(i==0){
             if(amount%coins[0]==0){
-                return  dp[i][amount] = amount/coins[0];
+                return amount/coins[0];
+            }else{
+                 return (int)1e9;
             }
-            return (int)1e9;
         }
         if(dp[i][amount]!=-1){
             return dp[i][amount];
@@ -21,11 +22,10 @@ class Solution {
         for(int i=0;i<coins.length;i++){
             Arrays.fill(dp[i],-1);
         }
-        int ans= check(coins.length-1,coins,amount,dp);
-        if(ans==(int)1e9){
-            return -1;
-        }else{
-            return ans;
-        }
+       int ans= check(coins.length-1,coins,amount,dp);
+       if(ans>=(int)1e9){
+        return -1;
+       }
+       return ans;
     }
 }
