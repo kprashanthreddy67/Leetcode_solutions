@@ -1,5 +1,5 @@
 class Solution {
-    public int check(int i,int amount,int[] coins,int dp[][]){
+    public int check(int i,int amount,int coins[],int dp[][]){
         if(i==0){
             if(amount%coins[0]==0){
                 return 1;
