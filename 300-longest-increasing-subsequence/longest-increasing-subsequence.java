@@ -1,6 +1,6 @@
 class Solution {
-    public int check(int i,int prev,int nums[],int dp[][]){
-        if(i>=nums.length){
+    public int check(int i,int prev,int [] nums,int dp[][]){
+        if(i==nums.length){
             return 0;
         }
         if(dp[i][prev+1]!=-1){
@@ -8,16 +8,16 @@ class Solution {
         }
         int not=check(i+1,prev,nums,dp);
         int take=0;
-        if(prev==-1 || nums[prev]<nums[i]){
+        if(prev==-1 || nums[i]>nums[prev]){
             take=1+check(i+1,i,nums,dp);
         }
-        return dp[i][prev+1]= Math.max(not,take);
+        return dp[i][prev+1] = Math.max(not,take);
     }
     public int lengthOfLIS(int[] nums) {
         int dp[][]=new int[nums.length][nums.length+1];
         for(int i=0;i<nums.length;i++){
             Arrays.fill(dp[i],-1);
         }
-       return check(0,-1,nums,dp); 
+        return check(0,-1,nums,dp);
     }
 }
