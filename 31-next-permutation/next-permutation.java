@@ -17,8 +17,8 @@ class Solution {
             }
         }
         if(pivot==-1){
-             reverse(nums,0,nums.length-1);
-             return;
+            reverse(nums,0,nums.length-1);
+            return ;
         }
         for(int i=nums.length-1;i>pivot;i--){
             if(nums[i]>nums[pivot]){
