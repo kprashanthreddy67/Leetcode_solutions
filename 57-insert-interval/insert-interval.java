@@ -21,6 +21,5 @@ class Solution {
             res[j]=ans.get(j);
         }
         return res;
-
     }
 }
