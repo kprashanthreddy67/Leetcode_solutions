@@ -32,28 +32,27 @@ public class Codec {
 
     // Decodes your encoded data to tree.
     public TreeNode deserialize(String data) {
-        if(data.equals(" ")){
+        if(data==" "){
             return null;
         }
         Queue<TreeNode> q=new LinkedList<>();
         String arr[]=data.split(" ");
-        TreeNode root=new TreeNode(Integer.valueOf(arr[0]));
+        TreeNode root=new TreeNode(Integer.parseInt(arr[0]));
         q.add(root);
         for(int i=1;i<arr.length;i++){
-            TreeNode parent =q.poll();
+            TreeNode parent=q.poll();
             if(!arr[i].equals("n")){
-                TreeNode left=new TreeNode(Integer.valueOf(arr[i]));
-                    parent.left=left;
-                    q.add(left);
+                TreeNode left=new TreeNode(Integer.parseInt(arr[i]));
+                parent.left=left;
+                q.add(left);
             }
             if(!arr[++i].equals("n")){
-                TreeNode right=new TreeNode(Integer.valueOf(arr[i]));
+                TreeNode right=new TreeNode(Integer.parseInt(arr[i]));
                 parent.right=right;
                 q.add(right);
             }
         }
         return root;
-        
     }
 }
 
