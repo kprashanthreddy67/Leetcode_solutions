@@ -14,8 +14,9 @@ class Solution {
                 num=0;
                 curr="";
             }else if(ch==']'){
-                int rep=stn.pop();
+                
                 String prev=str.pop();
+                int rep=stn.pop();
                 String temp="";
                 for(int j=0;j<rep;j++){
                     temp=temp+curr;
