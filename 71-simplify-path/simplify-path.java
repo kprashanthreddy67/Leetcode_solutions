@@ -9,6 +9,7 @@ class Solution {
                     st.pop();
                 }
             }else if(val.equals(".") || val.equals("")){
+                // st.pop();
                 continue;
             }else{
                 st.push(val);
@@ -19,6 +20,7 @@ class Solution {
             sb.append("/");
             sb.append(ch);
         }
-        return (sb.length()==0)?"/":sb.toString();
+        return (sb.isEmpty())?"/":sb.toString();
+
     }
 }
