@@ -1,6 +1,6 @@
 class Solution {
     public String decodeString(String s) {
-        Stack<Integer> stn=new Stack<>();
+        Stack<Integer> stnum=new Stack<>();
         Stack<String> str=new Stack<>();
         String curr="";
         int num=0;
@@ -9,14 +9,13 @@ class Solution {
             if(Character.isDigit(ch)){
                 num=num*10+(ch-'0');
             }else if(ch=='['){
-                stn.push(num);
                 str.push(curr);
-                num=0;
+                stnum.push(num);
                 curr="";
+                num=0;
             }else if(ch==']'){
-                
+                int rep=stnum.pop();
                 String prev=str.pop();
-                int rep=stn.pop();
                 String temp="";
                 for(int j=0;j<rep;j++){
                     temp=temp+curr;
