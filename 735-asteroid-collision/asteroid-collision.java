@@ -1,18 +1,18 @@
 class Solution {
     public int[] asteroidCollision(int[] asteroids) {
-        List<Integer> ans=new ArrayList<>();
         Stack<Integer> st=new Stack<>();
         for(int i=0;i<asteroids.length;i++){
             int val=asteroids[i];
             boolean isdamaged=false;
-            while(!st.isEmpty() && st.peek()>0 && val<0){
+            while(!st.isEmpty() && val<0 && st.peek()>0){
                 if(st.peek()<-val){
                     st.pop();
+                    // break;
                 }else if(st.peek()==-val){
                     st.pop();
                     isdamaged=true;
                     break;
-                }else{
+                }else {
                     isdamaged=true;
                     break;
                 }
@@ -21,16 +21,11 @@ class Solution {
                 st.push(val);
             }
         }
-        
-        while(!st.isEmpty()){
-            int val1=st.pop();
-            ans.add(val1);
-
-        }
-        Collections.reverse(ans);
-        int arr[]=new int[ans.size()];
-        for(int i=0;i<ans.size();i++){
-            arr[i]=ans.get(i);
+        int arr[]=new int[st.size()];
+        int j=0;
+        for(int i:st){
+            arr[j]=i;
+            j++;
         }
         return arr;
     }
