@@ -9,16 +9,13 @@ class Solution {
                 st.pop();
                 r++;
             }
-             l++;
-            
-            
+            l++;
         }
         while(r<popped.length){
             while(!st.isEmpty() && st.peek()==popped[r]){
                 st.pop();
-                
-                
-            }
+
+            } 
             r++;
         }
         if(st.isEmpty()){
