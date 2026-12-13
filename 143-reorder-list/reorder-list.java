@@ -12,23 +12,22 @@ class Solution {
     public void reorderList(ListNode head) {
         ListNode slow=head;
         ListNode fast=head;
-        
         while(fast!=null && fast.next!=null){
-            
             slow=slow.next;
             fast=fast.next.next;
+
         }
         ListNode sec=slow.next;
         slow.next=null;
         ListNode prev=null;
         while(sec!=null){
-            ListNode next =  sec.next;
+            ListNode next=sec.next;
             sec.next=prev;
             prev=sec;
             sec=next;
         }
         ListNode first=head;
-        ListNode second=prev;
+        ListNode  second=prev;
         while(second!=null){
             ListNode fnext=first.next;
             ListNode snext=second.next;
@@ -37,7 +36,6 @@ class Solution {
             first=fnext;
             second=snext;
         }
-
 
     }
 }
