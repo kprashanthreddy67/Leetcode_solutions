@@ -1,5 +1,4 @@
 class Solution {
-    
     public String reverseParentheses(String s) {
         Stack<String> st=new Stack<>();
         String curr="";
@@ -9,12 +8,12 @@ class Solution {
                 st.push(curr);
                 curr="";
             }else if(ch==')'){
-                 String prev=st.pop();
-                 String temp="";
-                 for(int j=curr.length()-1;j>=0;j--){
+                String prev=st.pop();
+                String temp="";
+                for(int j=curr.length()-1;j>=0;j--){
                     temp+=curr.charAt(j);
-                 }
-                 curr=prev+temp;
+                }
+                curr=prev+temp;
             }else{
                 curr+=ch;
             }
