@@ -12,7 +12,8 @@ class Solution {
                 ans.add("Pop");
                 stream++;
             }
-            
+
+
         }
         return ans;
     }
