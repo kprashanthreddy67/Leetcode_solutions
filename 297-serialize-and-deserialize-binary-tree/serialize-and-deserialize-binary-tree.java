@@ -14,48 +14,43 @@ public class Codec {
         if(root==null){
             return " ";
         }
+        Queue<TreeNode> q=new LinkedList<>();
         StringBuilder sb=new StringBuilder();
-        Queue<TreeNode> q=new LinkedList();
         q.add(root);
         while(!q.isEmpty()){
-            TreeNode node=q.poll();
-            if(node==null){
-                sb.append("n"+" ");
+            TreeNode curr=q.poll();
+            if(curr==null){
+                sb.append("n ");
                 continue;
             }
-            sb.append(node.val+" ");
-            q.add(node.left);
-            q.add(node.right);
-
+            sb.append(curr.val+" ");
+            q.add(curr.left);
+            q.add(curr.right);
         }
         return sb.toString();
-
     }
 
     // Decodes your encoded data to tree.
     public TreeNode deserialize(String data) {
-        if(data.equals(" ")){
+        if(data==" "){
             return null;
         }
+        Queue<TreeNode> q=new LinkedList<>();
         String arr[]=data.split(" ");
-        
-        Queue<TreeNode> q=new LinkedList();
-        TreeNode root=new TreeNode(Integer.parseInt(arr[0]));
+        TreeNode root=new TreeNode(Integer.valueOf(arr[0]));
         q.add(root);
-        for(int i=1;i<arr.length;i++){
+        for(int i=1;i<arr.length-1;i++){
             TreeNode parent=q.poll();
             if(!arr[i].equals("n")){
-                TreeNode left=new TreeNode(Integer.parseInt(arr[i]));
+                TreeNode left=new TreeNode(Integer.valueOf(arr[i]));
                 parent.left=left;
                 q.add(left);
             }
             if(!arr[++i].equals("n")){
-                TreeNode right=new TreeNode(Integer.parseInt(arr[i]));
+                TreeNode right=new TreeNode(Integer.valueOf(arr[i]));
                 parent.right=right;
                 q.add(right);
             }
-            
-
         }
         return root;
     }
