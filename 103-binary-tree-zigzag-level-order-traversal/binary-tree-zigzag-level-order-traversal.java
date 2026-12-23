@@ -23,8 +23,8 @@ class Solution {
         q.add(root);
         int cnt=0;
         while(!q.isEmpty()){
-            int size=q.size();
             List<Integer> res=new ArrayList<>();
+            int size=q.size();
             for(int i=0;i<size;i++){
                 TreeNode curr=q.poll();
                 res.add(curr.val);
