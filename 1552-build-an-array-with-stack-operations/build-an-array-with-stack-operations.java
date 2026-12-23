@@ -1,19 +1,18 @@
 class Solution {
     public List<String> buildArray(int[] target, int n) {
         List<String> ans=new ArrayList<>();
+        int streak=1;
         int i=0;
-        int stream=1;
-        while(i<target.length && stream<=n){
+        while(i<target.length && streak<=n){
             ans.add("Push");
-            if(stream==target[i]){
+            if(target[i]==streak){
+                
                 i++;
-                stream++;
+                streak++;
             }else{
                 ans.add("Pop");
-                stream++;
+                streak++;
             }
-
-
         }
         return ans;
     }
