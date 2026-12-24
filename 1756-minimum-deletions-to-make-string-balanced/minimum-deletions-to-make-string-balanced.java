@@ -5,12 +5,11 @@ class Solution {
         for(int i=0;i<s.length();i++){
             char ch=s.charAt(i);
             if(!st.isEmpty() && ch=='a' && st.peek()=='b'){
-                cnt++;
                 st.pop();
+                cnt++;
             }else{
                 st.push(ch);
             }
-            
         }
         return cnt;
     }
