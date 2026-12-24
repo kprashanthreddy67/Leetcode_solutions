@@ -1,20 +1,16 @@
 class Solution {
     public int minSwaps(String s) {
-        int open=0;
-        int close=0;
-        int answer=0;
-        int max=0;
+        Stack<Character> st=new Stack<>();
         for(int i=0;i<s.length();i++){
             char ch=s.charAt(i);
             if(ch=='['){
-                open++;
+                st.push(ch);
             }else{
-                close++;
+                if(!st.isEmpty() && st.peek()=='['){
+                    st.pop();
+                }
             }
-            max=Math.max(max,close-open);
         }
-        answer=(max+1)/2;
-        return answer;
-
+        return (st.size()+1)/2;
     }
 }
