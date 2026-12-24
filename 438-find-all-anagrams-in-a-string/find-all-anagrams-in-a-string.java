@@ -1,14 +1,14 @@
 class Solution {
     public List<Integer> findAnagrams(String s, String p) {
         List<Integer> ans=new ArrayList<>();
-        HashMap<Character,Integer> hm1=new HashMap<>();
-        HashMap<Character,Integer> hm2=new HashMap<>();
+        HashMap<Character,Integer> hm=new HashMap<>();
         for(int i=0;i<p.length();i++){
             char ch=p.charAt(i);
-            hm1.put(ch,hm1.getOrDefault(ch,0)+1);
+            hm.put(ch,hm.getOrDefault(ch,0)+1);
         }
         int l=0;
-        int cnt=0;
+        // int ans=0;
+        HashMap<Character,Integer> hm2=new HashMap<>();
         for(int r=0;r<s.length();r++){
             char ch=s.charAt(r);
             hm2.put(ch,hm2.getOrDefault(ch,0)+1);
@@ -21,11 +21,11 @@ class Solution {
                 l++;
             }
             if(r-l+1==p.length()){
-                if(hm1.equals(hm2)){
+                if(hm.equals(hm2)){
                     ans.add(l);
                 }
             }
-
+            
         }
         return ans;
     }
