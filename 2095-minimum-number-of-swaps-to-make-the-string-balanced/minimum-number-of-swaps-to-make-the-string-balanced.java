@@ -6,7 +6,7 @@ class Solution {
             if(ch=='['){
                 st.push(ch);
             }else{
-                if(!st.isEmpty() && st.peek()=='['){
+                if(!st.isEmpty()){
                     st.pop();
                 }
             }
