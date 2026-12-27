@@ -7,11 +7,11 @@ class Solution {
             return true;
         }
         grid[i][j]=1;
-        boolean left=check(i,j-1,grid);
+        boolean left = check(i,j-1,grid);
         boolean right=check(i,j+1,grid);
         boolean up=check(i-1,j,grid);
         boolean down=check(i+1,j,grid);
-        return left && down && right && up;
+        return left && up && down && right;
     }
     public int closedIsland(int[][] grid) {
         int cnt=0;
@@ -21,7 +21,6 @@ class Solution {
                     if(check(i,j,grid)==true){
                         cnt++;
                     }
-                    // check(i,j,grid);
                 }
             }
         }
