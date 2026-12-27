@@ -21,7 +21,7 @@ class Solution {
                     if(check(i,j,grid)==true){
                         cnt++;
                     }
-                    check(i,j,grid);
+                    // check(i,j,grid);
                 }
             }
         }
