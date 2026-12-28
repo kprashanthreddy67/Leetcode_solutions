@@ -1,25 +1,22 @@
 class Solution {
-    public boolean ispossible(int[] piles,int h,int m){
-        int temp=0;
+    public boolean ispossible(int[] piles,int h,int mid){
+        int cnt=0;
         for(int i=0;i<piles.length;i++){
-            int val=piles[i]/m;
-            if(piles[i]%m!=0){
-                val++;
+            int temp=piles[i]/mid;
+            if(piles[i]%mid!=0){
+                temp++;
             }
-            h-=val;
-            if(h<0){
-                return false;
-            }
+            h-=temp;
             
         }
+             if(h<0){
+                return false;
+            }
         return true;
     }
     public int minEatingSpeed(int[] piles, int h) {
         int l=1;
-        int r=0;
-        for(int i:piles){
-            r=Math.max(r,i);
-        }
+        int r=(int)Math.pow(10,9);
         while(l<=r){
             int mid=l+(r-l)/2;
             if(ispossible(piles,h,mid)){
