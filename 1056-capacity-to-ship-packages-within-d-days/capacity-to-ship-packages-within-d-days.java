@@ -6,14 +6,15 @@ class Solution {
                 return false;
             }
             if(temp+weights[i]>mid){
-                days-=1;
+                days--;
                 temp=0;
             }
             temp+=weights[i];
             if(days<=0){
-                return false;
+                 return false;
             }
         }
+        
         return true;
     }
     public int shipWithinDays(int[] weights, int days) {
