@@ -9,10 +9,10 @@ class Solution {
             h-=temp;
             
         }
-             if(h<0){
-                return false;
+             if(h>=0){
+                return true;
             }
-        return true;
+        return false;
     }
     public int minEatingSpeed(int[] piles, int h) {
         int l=1;
