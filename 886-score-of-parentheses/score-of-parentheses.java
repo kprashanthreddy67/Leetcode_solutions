@@ -15,7 +15,8 @@ class Solution {
                     score=2*score;
                 }
                 score=prev+score;
-            }
+            }    
+            
         }
         return score;
     }
