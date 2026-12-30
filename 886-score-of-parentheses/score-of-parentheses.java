@@ -7,12 +7,12 @@ class Solution {
             if(ch=='('){
                 st.push(score);
                 score=0;
-            }else if(ch==')'){
+            }else{
                 int prev=st.pop();
                 if(score==0){
                     score=1;
                 }else{
-                    score=score*2;
+                    score=2*score;
                 }
                 score=prev+score;
             }
