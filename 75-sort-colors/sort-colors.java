@@ -8,16 +8,17 @@ class Solution {
                 int temp=nums[l];
                 nums[l]=nums[mid];
                 nums[mid]=temp;
-                mid++;
                 l++;
+                mid++;
             }else if(nums[mid]==1){
                 mid++;
-            }else  if(nums[mid]==2){
+            }else if(nums[mid]==2){
                 int temp=nums[mid];
                 nums[mid]=nums[r];
                 nums[r]=temp;
                 r--;
             }
         }
+        
     }
 }
