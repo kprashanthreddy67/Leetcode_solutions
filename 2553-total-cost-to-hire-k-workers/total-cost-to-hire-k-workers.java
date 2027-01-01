@@ -2,27 +2,28 @@ class Solution {
     public long totalCost(int[] costs, int k, int candidates) {
         long ans=0;
         int i=0;
+        PriorityQueue<Integer> p1=new PriorityQueue<>();
+        PriorityQueue<Integer> p2=new PriorityQueue<>();
         int j=costs.length-1;
-        PriorityQueue<Integer> pq1=new PriorityQueue<>();
-        PriorityQueue<Integer> pq2=new PriorityQueue<>();
         while(k>0){
-            while(pq1.size()<candidates && i<=j){
-                pq1.add(costs[i]);
+            while(p1.size()<candidates && i<=j){
+                p1.add(costs[i]);
                 i++;
             }
-            while(pq2.size()<candidates && j>=i){
-                pq2.add(costs[j]);
-                j--;
+            while(p2.size()<candidates && j>=i){
+                p2.add(costs[j]);
+                    j--;
+                
             }
-            int minpq1=(!pq1.isEmpty()?pq1.peek():Integer.MAX_VALUE);
-            int minpq2=(!pq2.isEmpty()?pq2.peek():Integer.MAX_VALUE);
-            if(minpq1<=minpq2){
-               if(!pq1.isEmpty()){
-                ans+=pq1.poll();
-               }
+            int minp1=(!p1.isEmpty()?p1.peek():Integer.MAX_VALUE);
+            int minp2=(!p2.isEmpty()?p2.peek():Integer.MAX_VALUE);
+            if(minp1<=minp2){
+                if(!p1.isEmpty()){
+                    ans+=p1.poll();
+                }
             }else{
-                if(!pq2.isEmpty()){
-                    ans+=pq2.poll();
+                if(!p2.isEmpty()){
+                    ans+=p2.poll();
                 }
             }
             k--;
