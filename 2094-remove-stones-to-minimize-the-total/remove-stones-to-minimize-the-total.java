@@ -5,16 +5,16 @@ class Solution {
             pq.add(piles[i]);
         }
         while(!pq.isEmpty() && k>0){
-            int ans=pq.poll();
-            int res=ans/2;
-            
-            pq.add(ans-res);
+            int top=pq.poll();
+            int ans=top/2;
+            pq.add(top-ans);
             k--;
         }
-        int cal=0;
+        int res=0;
         for(int i:pq){
-            cal+=i;
+            res+=i;
+
         }
-        return cal;
+        return res;
     }
 }
