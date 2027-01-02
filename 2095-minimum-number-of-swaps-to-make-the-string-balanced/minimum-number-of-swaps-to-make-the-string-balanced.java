@@ -11,6 +11,6 @@ class Solution {
                 }
             }
         }
-        return (st.size()+1)/2;
+        return  (st.size()+1)/2;
     }
 }
